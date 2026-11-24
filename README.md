@@ -9,7 +9,7 @@
 | 仓库 | Skill | 说明 |
 |---|---|---|
 | [sdd-skill](https://github.com/blackkcold/sdd-skill) | `sdd` | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) |
-| [release-skill](https://github.com/blackkcold/release-skill) | `release` | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) |
+| [release-skill](https://github.com/blackkcold/release-skill) | `release` | [![CI](https://github.com/blackkcold/release-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/blackkcold/re |
 | [public-figure-research](https://github.com/blackkcold/public-figure-research) | `public-figure-research` | 通用公众人物调研 Skill —— 查询微博/抖音/小红书/B站四平台粉丝量，输出结构化 CSV 与标准报告，支持多领域（手机/3C、汽车、美妆等）。 |
 
 ## 详情与一键部署
@@ -57,7 +57,7 @@ rm -rf /tmp/sdd-skill-install
 
 ### release — `release-skill`
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/blackkcold/release-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/blackkcold/re
 
 <details>
 <summary><b>release</b> · 一键部署</summary>
