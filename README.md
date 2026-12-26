@@ -4,19 +4,21 @@
 
 本仓库由 [GitHub Actions](.github/workflows/update-skills.yml) 每日自动生成，收录清单见 [skills.yml](skills.yml)。
 
+本索引仓库许可：[MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。这是源码公开许可，不是 OSI 认可的开源许可；适用于本仓库当前版本中项目自有内容，不撤销此前版本已授予的许可。第三方内容仍适用其原许可。 索引中的各 Skill 由各自仓库及其许可证约束。
+
 ## 总览
 
 | 仓库 | Skill | 说明 |
 |---|---|---|
-| [sdd-skill](https://github.com/blackkcold/sdd-skill) | `sdd` | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) |
-| [release-skill](https://github.com/blackkcold/release-skill) | `release` | [![CI](https://github.com/blackkcold/release-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/blackkcold/re |
+| [sdd-skill](https://github.com/blackkcold/sdd-skill) | `sdd` | A compact, safety-gated workflow that turns unclear or risky coding requests into **controlled, verifiable changes**. |
+| [release-skill](https://github.com/blackkcold/release-skill) | `release` | Universal release automation for AI coding agents. |
 | [public-figure-research](https://github.com/blackkcold/public-figure-research) | `public-figure-research` | 通用公众人物调研 Skill —— 查询微博/抖音/小红书/B站四平台粉丝量，输出结构化 CSV 与标准报告，支持多领域（手机/3C、汽车、美妆等）。 |
 
 ## 详情与一键部署
 
 ### sdd — `sdd-skill`
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+A compact, safety-gated workflow that turns unclear or risky coding requests into **controlled, verifiable changes**.
 
 <details>
 <summary><b>sdd</b> · 一键部署</summary>
@@ -57,7 +59,7 @@ rm -rf /tmp/sdd-skill-install
 
 ### release — `release-skill`
 
-[![CI](https://github.com/blackkcold/release-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/blackkcold/re
+Universal release automation for AI coding agents.
 
 <details>
 <summary><b>release</b> · 一键部署</summary>
