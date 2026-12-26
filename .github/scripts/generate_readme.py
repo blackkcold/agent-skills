@@ -54,7 +54,7 @@ def readme_first_line(owner, repo, branch):
         text = api_get_b64(f"{API}/repos/{owner}/{repo}/readme?ref={branch}")
         for line in text.splitlines():
             line = line.strip()
-            if not line or line.startswith("#") or line.startswith("!["):
+            if not line or line.startswith("#") or line.startswith(("![", "[![")):
                 continue
             return line[:120]
     except Exception:
@@ -101,6 +101,8 @@ def build_readme(owner, entries):
 > {owner} 的 Agent Skills 导航索引 · 跨 Claude Code / OpenCode / Codex 等 agentskills.io 兼容 harness。
 
 本仓库由 [GitHub Actions](.github/workflows/update-skills.yml) 每日自动生成，收录清单见 [skills.yml](skills.yml)。
+
+本索引仓库许可：[MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。这是源码公开许可，不是 OSI 认可的开源许可；适用于本仓库当前版本中项目自有内容，不撤销此前版本已授予的许可。第三方内容仍适用其原许可。 索引中的各 Skill 由各自仓库及其许可证约束。
 
 ## 总览
 
