@@ -129,10 +129,53 @@ def build_readme(owner, entries):
 
 支持 `gh skill preview` 的 GitHub CLI 可预览符合约定布局的技能；根目录的 `SKILL.md` 可使用显式路径，例如 `gh skill preview {owner}/git-cleanup-skill SKILL.md`。各项目保留现有入口和自己的安装说明；索引不代替安装器，不会复制 `.git`、内置依赖或用户私有配置。
 
+## Codex / ChatGPT desktop: optional local skill finder
+
+This repository also provides a small, opt-in [Skill Finder plugin](plugins/project-skill-finder/plugin.json) and a [machine-readable catalog](plugins/project-skill-finder/skills/project-skill-finder/references/catalog.json). It helps locate the canonical source and preview instructions without bundling or running any of the four indexed skills.
+
+For a Codex build that supports custom marketplaces, first review the [repository marketplace](.agents/plugins/marketplace.json) and the plugin's [skill](plugins/project-skill-finder/skills/project-skill-finder/SKILL.md). Add the marketplace explicitly:
+
+```bash
+codex plugin marketplace add {owner}/agent-skills --ref main
+codex plugin list --marketplace blackkcold-agent-skills --available --json
+```
+
+Then choose **Project Skill Finder** in the local marketplace in the ChatGPT/Codex desktop Plugins Directory and install only if desired. On compatible Codex CLI versions, the separate explicit install command is `codex plugin add project-skill-finder@blackkcold-agent-skills`. Git-backed custom marketplaces can also be pinned to a reviewed ref; inspect the selected commit before use. [Official Codex marketplace documentation](https://developers.openai.com/plugins/build/plugins).
+
+这个插件仅用于找技能和核对入口，不是官方公共市场的上架记录，不会安装其他技能、不提供 MCP 服务、不含 hooks，也不授予执行权限。实际技能仍由原仓维护，使用前核对许可、依赖与授权。Catalog 中的默认分支链接用于定位，并非不可变的版本锁定。
+
 ## 如何新增
 
 在 [skills.yml](skills.yml) 的 `repos:` 列表追加公开的目标仓库。Action 读取主 `SKILL.md` 的真实名称并重新生成 README。只收录明确列出的仓库，不会自动将依赖目录视为独立技能。
 """
+
+
+CATALOG_PATH = "plugins/project-skill-finder/skills/project-skill-finder/references/catalog.json"
+
+
+def build_catalog(owner, entries):
+    items = []
+    seen = set()
+    for repo, name, path, desc, branch in entries:
+        identity = (repo, path)
+        if identity in seen:
+            raise ValueError(f"duplicate skill path: {repo}/{path}")
+        seen.add(identity)
+        base = f"https://github.com/{owner}/{repo}"
+        items.append({
+            "name": name,
+            "repository": f"{owner}/{repo}",
+            "source_ref": branch,
+            "skill_path": path,
+            "preview_url": f"{base}/blob/{quote(branch, safe='')}/{quote(path)}",
+            "install_docs_url": f"{base}#readme",
+            "use_cases": desc,
+        })
+    return json.dumps({
+        "catalog_version": 1,
+        "kind": "discovery-only",
+        "items": items,
+    }, ensure_ascii=False, indent=2) + "\n"
 
 
 def main():
@@ -159,10 +202,13 @@ def main():
     if not entries:
         sys.exit("未发现任何 skill")
     readme = build_readme(owner, entries)
+    catalog = build_catalog(owner, entries)
     target = os.path.join(root, "README.md")
     with open(target, "w", encoding="utf-8") as f:
         f.write(readme)
-    print(f"generated {target} ({len(entries)} skills)")
+    with open(os.path.join(root, CATALOG_PATH), "w", encoding="utf-8") as f:
+        f.write(catalog)
+    print(f"generated {target} and {CATALOG_PATH} ({len(entries)} skills)")
 
 
 if __name__ == "__main__":

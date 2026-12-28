@@ -1,0 +1,42 @@
+{
+  "catalog_version": 1,
+  "kind": "discovery-only",
+  "items": [
+    {
+      "name": "sdd",
+      "repository": "blackkcold/sdd-skill",
+      "source_ref": "main",
+      "skill_path": "sdd/SKILL.md",
+      "preview_url": "https://github.com/blackkcold/sdd-skill/blob/main/sdd/SKILL.md",
+      "install_docs_url": "https://github.com/blackkcold/sdd-skill#readme",
+      "use_cases": "Spec-driven development: scope control, code review, bug fixes and verifiable changes · 需求规格、最小改动、风险审计。"
+    },
+    {
+      "name": "release",
+      "repository": "blackkcold/release-skill",
+      "source_ref": "main",
+      "skill_path": "release/SKILL.md",
+      "preview_url": "https://github.com/blackkcold/release-skill/blob/main/release/SKILL.md",
+      "install_docs_url": "https://github.com/blackkcold/release-skill#readme",
+      "use_cases": "Safe GitHub release automation: versioning, changelog, update feeds, delta packages and verification · 自动发版、差分更新、断点续跑。"
+    },
+    {
+      "name": "public-figure-research",
+      "repository": "blackkcold/public-figure-research",
+      "source_ref": "main",
+      "skill_path": "SKILL.md",
+      "preview_url": "https://github.com/blackkcold/public-figure-research/blob/main/SKILL.md",
+      "install_docs_url": "https://github.com/blackkcold/public-figure-research#readme",
+      "use_cases": "Public-figure research and structured CSV/report; platform access requires separate authorization · 公众人物调研、粉丝数据与报告。"
+    },
+    {
+      "name": "git-cleanup",
+      "repository": "blackkcold/git-cleanup-skill",
+      "source_ref": "main",
+      "skill_path": "SKILL.md",
+      "preview_url": "https://github.com/blackkcold/git-cleanup-skill/blob/main/SKILL.md",
+      "install_docs_url": "https://github.com/blackkcold/git-cleanup-skill#readme",
+      "use_cases": "Proof-first Git branch and worktree cleanup, rescue refs and ignored-artifact checks · 清理过期分支、工作树，防误删。"
+    }
+  ]
+}
