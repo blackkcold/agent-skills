@@ -1,144 +1,30 @@
 # Agent Skills
 
-> blackkcold 的 Agent Skills 导航索引 · 跨 Claude Code / OpenCode / Codex 等 agentskills.io 兼容 harness。
+> blackkcold 的 Agent Skills 导航索引 · A curated directory of reusable coding and research skills for compatible agent hosts.
 
-本仓库由 [GitHub Actions](.github/workflows/update-skills.yml) 每日自动生成，收录清单见 [skills.yml](skills.yml)。
+面向 Codex、OpenCode 等适配 Agent Skills 格式的宿主，按实际任务查找技能：需求规格与安全开发、GitHub Release 发布与差分更新、Git 分支和工作树清理、公众人物研究。格式兼容不代表许可授予或已经验证所有宿主。
 
-本索引仓库许可：[MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。这是源码公开许可，不是 OSI 认可的开源许可；适用于本仓库当前版本中项目自有内容，不撤销此前版本已授予的许可。第三方内容仍适用其原许可。 索引中的各 Skill 由各自仓库及其许可证约束。
+本仓库由 [GitHub Actions](.github/workflows/update-skills.yml) 自动生成索引，收录清单见 [skills.yml](skills.yml)。
 
-## 总览
+本索引仓库许可：[MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。这是源码公开许可，不是 OSI 认可的开源许可；适用于本仓库当前版本中项目自有内容，不撤销此前版本已授予的许可。第三方内容仍适用其原许可。索引中的各 Skill 由各自仓库及其许可证约束。
 
-| 仓库 | Skill | 说明 |
-|---|---|---|
-| [sdd-skill](https://github.com/blackkcold/sdd-skill) | `sdd` | A compact, safety-gated workflow that turns unclear or risky coding requests into **controlled, verifiable changes**. |
-| [release-skill](https://github.com/blackkcold/release-skill) | `release` | Universal release automation for AI coding agents. |
-| [public-figure-research](https://github.com/blackkcold/public-figure-research) | `public-figure-research` | 通用公众人物调研 Skill —— 查询微博/抖音/小红书/B站四平台粉丝量，输出结构化 CSV 与标准报告，支持多领域（手机/3C、汽车、美妆等）。 |
+## Skill directory / 总览
 
-## 详情与一键部署
+| 仓库 Repository | 主 Skill / preview | 适用场景 Use cases | 安装 Install path |
+|---|---|---|---|
+| [sdd-skill](https://github.com/blackkcold/sdd-skill) | [`sdd`](https://github.com/blackkcold/sdd-skill/blob/main/sdd/SKILL.md) | Spec-driven development: scope control, code review, bug fixes and verifiable changes · 需求规格、最小改动、风险审计。 | [README / install](https://github.com/blackkcold/sdd-skill#readme) |
+| [release-skill](https://github.com/blackkcold/release-skill) | [`release`](https://github.com/blackkcold/release-skill/blob/main/release/SKILL.md) | Safe GitHub release automation: versioning, changelog, update feeds, delta packages and verification · 自动发版、差分更新、断点续跑。 | [README / install](https://github.com/blackkcold/release-skill#readme) |
+| [public-figure-research](https://github.com/blackkcold/public-figure-research) | [`public-figure-research`](https://github.com/blackkcold/public-figure-research/blob/main/SKILL.md) | Public-figure research and structured CSV/report; platform access requires separate authorization · 公众人物调研、粉丝数据与报告。 | [README / install](https://github.com/blackkcold/public-figure-research#readme) |
+| [git-cleanup-skill](https://github.com/blackkcold/git-cleanup-skill) | [`git-cleanup`](https://github.com/blackkcold/git-cleanup-skill/blob/main/SKILL.md) | Proof-first Git branch and worktree cleanup, rescue refs and ignored-artifact checks · 清理过期分支、工作树，防误删。 | [README / install](https://github.com/blackkcold/git-cleanup-skill#readme) |
 
-### sdd — `sdd-skill`
+## 给 Agent 的使用入口 / How to discover and use a skill
 
-A compact, safety-gated workflow that turns unclear or risky coding requests into **controlled, verifiable changes**.
+1. 根据任务选一个主 Skill，先阅读对应的 `SKILL.md`；只读预览不会安装或运行技能。
+2. 核查各仓库实际 README 中的依赖、适用平台、许可及安装目标。使用版本标签或明确提交固定可审查的来源；不要凭索引自动安装、执行脚本或扩大宿主权限。
+3. 安装并加载后，按技能说明验证最小操作。发布、删除、外部查询、账户凭据及其他有副作用的动作仍需要对应的用户授权。
 
-<details>
-<summary><b>sdd</b> · 一键部署</summary>
-
-**通用 (任意 harness，下载到当前目录)**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/sdd-skill /tmp/sdd-skill-install && \
-cp -r /tmp/sdd-skill-install/sdd/. ./sdd && \
-rm -rf /tmp/sdd-skill-install
-```
-
-**OpenCode**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/sdd-skill /tmp/sdd-skill-install && \
-cp -r /tmp/sdd-skill-install/sdd/. ~/.config/opencode/skills/sdd && \
-rm -rf /tmp/sdd-skill-install
-```
-
-**Claude Code**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/sdd-skill /tmp/sdd-skill-install && \
-cp -r /tmp/sdd-skill-install/sdd/. ~/.claude/skills/sdd && \
-rm -rf /tmp/sdd-skill-install
-```
-
-**Codex CLI**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/sdd-skill /tmp/sdd-skill-install && \
-cp -r /tmp/sdd-skill-install/sdd/. ~/.codex/skills/sdd && \
-rm -rf /tmp/sdd-skill-install
-```
-
-</details>
-
-### release — `release-skill`
-
-Universal release automation for AI coding agents.
-
-<details>
-<summary><b>release</b> · 一键部署</summary>
-
-**通用 (任意 harness，下载到当前目录)**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/release-skill /tmp/release-skill-install && \
-cp -r /tmp/release-skill-install/release/. ./release && \
-rm -rf /tmp/release-skill-install
-```
-
-**OpenCode**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/release-skill /tmp/release-skill-install && \
-cp -r /tmp/release-skill-install/release/. ~/.config/opencode/skills/release && \
-rm -rf /tmp/release-skill-install
-```
-
-**Claude Code**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/release-skill /tmp/release-skill-install && \
-cp -r /tmp/release-skill-install/release/. ~/.claude/skills/release && \
-rm -rf /tmp/release-skill-install
-```
-
-**Codex CLI**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/release-skill /tmp/release-skill-install && \
-cp -r /tmp/release-skill-install/release/. ~/.codex/skills/release && \
-rm -rf /tmp/release-skill-install
-```
-
-</details>
-
-### public-figure-research — `public-figure-research`
-
-通用公众人物调研 Skill —— 查询微博/抖音/小红书/B站四平台粉丝量，输出结构化 CSV 与标准报告，支持多领域（手机/3C、汽车、美妆等）。
-
-<details>
-<summary><b>public-figure-research</b> · 一键部署</summary>
-
-**通用 (任意 harness，下载到当前目录)**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/public-figure-research /tmp/public-figure-research-install && \
-cp -r /tmp/public-figure-research-install/. ./public-figure-research && \
-rm -rf /tmp/public-figure-research-install
-```
-
-**OpenCode**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/public-figure-research /tmp/public-figure-research-install && \
-cp -r /tmp/public-figure-research-install/. ~/.config/opencode/skills/public-figure-research && \
-rm -rf /tmp/public-figure-research-install
-```
-
-**Claude Code**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/public-figure-research /tmp/public-figure-research-install && \
-cp -r /tmp/public-figure-research-install/. ~/.claude/skills/public-figure-research && \
-rm -rf /tmp/public-figure-research-install
-```
-
-**Codex CLI**
-
-```bash
-git clone --depth 1 https://github.com/blackkcold/public-figure-research /tmp/public-figure-research-install && \
-cp -r /tmp/public-figure-research-install/. ~/.codex/skills/public-figure-research && \
-rm -rf /tmp/public-figure-research-install
-```
-
-</details>
+支持 `gh skill preview` 的 GitHub CLI 可预览符合约定布局的技能；根目录的 `SKILL.md` 可使用显式路径，例如 `gh skill preview blackkcold/git-cleanup-skill SKILL.md`。各项目保留现有入口和自己的安装说明；索引不代替安装器，不会复制 `.git`、内置依赖或用户私有配置。
 
 ## 如何新增
 
-在 [skills.yml](skills.yml) 的 `repos:` 列表追加一行目标仓库名并推送，Action 会自动重新生成本 README。
+在 [skills.yml](skills.yml) 的 `repos:` 列表追加公开的目标仓库。Action 读取主 `SKILL.md` 的真实名称并重新生成 README。只收录明确列出的仓库，不会自动将依赖目录视为独立技能。
