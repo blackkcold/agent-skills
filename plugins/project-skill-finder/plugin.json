@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "project-skill-finder",
+  "version": "0.1.0",
+  "description": "Find and preview curated agent skills for safe coding, GitHub releases, Git worktree cleanup, and public-figure research; never installs or runs them.",
+  "author": {
+    "name": "blackkcold",
+    "url": "https://github.com/blackkcold"
+  },
+  "homepage": "https://github.com/blackkcold/agent-skills#readme",
+  "repository": "https://github.com/blackkcold/agent-skills",
+  "license": "LicenseRef-MITNC-1.0",
+  "keywords": [
+    "agent-skills",
+    "skill-discovery",
+    "codex",
+    "opencode",
+    "git-worktree",
+    "github-release"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Project Skill Finder",
+        "shortDescription": "Find curated agent skills",
+        "longDescription": "Locate the source skill, license and installation instructions for coding, releases, Git cleanup and public-figure research. Read-only catalog; no automatic install or execution.",
+        "developerName": "blackkcold",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://github.com/blackkcold/agent-skills",
+        "defaultPrompt": [
+          "Find the recommended skill for a safe release.",
+          "Find the skill for proof-first Git worktree cleanup."
+        ]
+      }
+    }
+  }
+}
